@@ -1,0 +1,13 @@
+{
+    "name": "grobmeier/cicada-db",
+    "description": "Single-file SQL mapper for SQLite, MySQL and PostgreSQL using PDO",
+    "type": "library",
+    "license": "Apache-2.0",
+    "require": {
+        "php": "^8.4",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "classmap": ["CicadaSql.php"]
+    }
+}

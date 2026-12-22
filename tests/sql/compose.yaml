@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: test
+      MYSQL_USER: cicada
+      MYSQL_PASSWORD: test
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-ucicada", "-ptest", "test", "-e", "SELECT 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+  pgsql:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: test
+      POSTGRES_USER: cicada
+      POSTGRES_PASSWORD: test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "cicada", "-d", "test"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+  tests:
+    build:
+      context: .
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.4}
+    working_dir: /app
+    volumes: ["../..:/app:ro"]
+    command: sh tests/sql/check.sh
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${CICADA_SQL_SUBNET:-10.198.74.0/28}
