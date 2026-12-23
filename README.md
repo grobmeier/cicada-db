@@ -4,9 +4,25 @@ Write SQL and pass a PHP object or an array. Cicada DB binds named parameters an
 
 Cicada DB is an optional extension for [Cicada](https://grobmeier.solutions/cicada/). You can use it in any PHP 8.4 or 8.5 project with PDO and the SQLite, MySQL or PostgreSQL driver.
 
+## Install Cicada DB 1.0.0
+
+### With Composer
+
+Install [grobmeier/cicada-db from Packagist](https://packagist.org/packages/grobmeier/cicada-db) in your project directory.
+
+```sh
+composer require grobmeier/cicada-db:1.0.0
+```
+
+In the example below, replace the `require` line with `require __DIR__ . '/vendor/autoload.php';`.
+
+### Without Composer
+
+Download [CicadaSql.php](https://github.com/grobmeier/cicada-db/releases/download/1.0.0/CicadaSql.php) from the [1.0.0 release](https://github.com/grobmeier/cicada-db/releases/tag/1.0.0). Save it beside `books.php`.
+
 ## Try it with SQLite
 
-Save [CicadaSql.php](CicadaSql.php) beside a file named `books.php`. Copy the example into `books.php` and run `php books.php`.
+Save the example as `books.php` in your project directory. Run `php books.php` to print `The Trial`.
 
 ```php
 <?php
