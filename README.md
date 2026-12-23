@@ -4,6 +4,8 @@ Write SQL and pass a PHP object or an array. Cicada DB binds named parameters an
 
 Cicada DB is an optional extension for [Cicada](https://grobmeier.solutions/cicada/). You can use it in any PHP 8.4 or 8.5 project with PDO and the SQLite, MySQL or PostgreSQL driver.
 
+[Bühne Null](https://buehne-null.grobmeier.solutions/) is a fictional music directory built with Cicada DB and SQLite. See how the [calendar](https://github.com/grobmeier/cicada-music-directory/blob/main/www/public.php) maps rows to concert objects, or [run the editor locally](https://github.com/grobmeier/cicada-music-directory#run-the-example) to publish a concert.
+
 ## Install Cicada DB 1.0.0
 
 ### With Composer
